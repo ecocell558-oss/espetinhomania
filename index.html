@@ -13,6 +13,12 @@
   <link rel="apple-touch-icon" href="logo2.png" />
 
   <style>
+    /* ===== CORREÇÃO: evita efeito elástico (bounce) no iPhone ===== */
+    html, body {
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -398,6 +404,7 @@
       overflow-x: auto;
       padding-bottom: 12px;
       scrollbar-width: thin;
+      overscroll-behavior: contain;
     }
     .tab {
       padding: 10px 24px;
@@ -594,6 +601,7 @@
       z-index: 1001;
       display: flex;
       flex-direction: column;
+      overscroll-behavior: contain;
     }
     .drawer.open { transform: translateX(0); }
     .drawer-header { 
@@ -606,7 +614,7 @@
       border-radius: 0 0 20px 20px;
     }
     .drawer-header b { font-size: 1.2rem; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; overscroll-behavior: contain; }
     .drawer-footer { 
       padding: 20px 24px; 
       border-top: 1px solid #eee; 
