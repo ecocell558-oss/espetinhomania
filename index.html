@@ -13,12 +13,6 @@
   <link rel="apple-touch-icon" href="logo2.png" />
 
   <style>
-    /* ===== CORREÇÃO: evita efeito elástico (bounce) no iPhone ===== */
-    html, body {
-      overscroll-behavior: none;
-      overscroll-behavior-y: none;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -404,7 +398,6 @@
       overflow-x: auto;
       padding-bottom: 12px;
       scrollbar-width: thin;
-      overscroll-behavior: contain;
     }
     .tab {
       padding: 10px 24px;
@@ -601,7 +594,6 @@
       z-index: 1001;
       display: flex;
       flex-direction: column;
-      overscroll-behavior: contain;
     }
     .drawer.open { transform: translateX(0); }
     .drawer-header { 
@@ -614,7 +606,7 @@
       border-radius: 0 0 20px 20px;
     }
     .drawer-header b { font-size: 1.2rem; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; overscroll-behavior: contain; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
     .drawer-footer { 
       padding: 20px 24px; 
       border-top: 1px solid #eee; 
@@ -823,7 +815,7 @@
       <div class="info-card-premium">
         <div class="info-icon-premium">🛵</div>
         <div class="info-title-premium">TAXA DE ENTREGA</div>
-        <div class="info-value-premium highlight">R$ 2,00</div>
+        <div class="info-value-premium highlight">R$ 3,00</div>
       </div>
       <div class="info-card-premium">
         <div class="info-icon-premium">💳</div>
@@ -905,7 +897,7 @@
       name: "Madruga Espetos",
       whatsapp: "5538997287061",
       address: "Rotatória saída para Manga — Itacarambi/MG",
-      deliveryFee: 2.00,
+      deliveryFee: 3.00,
       schedule: { days: [1,2,3,4,5,6], openHour: 19, closeHour: 22 }
     };
 
@@ -927,19 +919,19 @@
     ];
 
     const ACOMPANHAMENTOS = [
-      { id: 'a1', name: 'Feijão Tropeiro', price: 12 },
+      { id: 'a1', name: 'Feijão Tropeiro', price: 14 },
       { id: 'a2', name: 'Arroz Branco', price: 6 }
     ];
 
     const MENU = [
-      { id: "e1", cat: "Espetinhos", name: "Espetinho de Carne", desc: "Carne bovina selecionada", price: 7, img: "carne.jpg", tag: "🔥 Mais vendido" },
-      { id: "e2", cat: "Espetinhos", name: "Medalhão de Frango", desc: "Medalhão suculento", price: 7, img: "medalhão frango.webp" },
-      { id: "e3", cat: "Espetinhos", name: "Medalhão de Queijo", desc: "Queijo derretido na brasa", price: 7, img: "medalhãoqueijo.jpg" },
-      { id: "e4", cat: "Espetinhos", name: "Espetinho de Frango", desc: "Frango temperado", price: 7, img: "frango.jpg" },
-      { id: "e5", cat: "Espetinhos", name: "Espetinho de Porco", desc: "Carne suína", price: 7, img: "costelinha.jpg" },
-      { id: "e6", cat: "Espetinhos", name: "Espetinho de Linguiça", desc: "Linguiça toscana", price: 7, img: "luiguiça.jpg" },
-      { id: "e7", cat: "Espetinhos", name: "Espetinho de Coração", desc: "Coração de frango", price: 7, img: "coração.png", tag: "⭐ Especial" },
-      { id: "a1", cat: "Acompanhamentos", name: "Feijão Tropeiro", desc: "Feijão tropeiro tradicional", price: 12, img: "feijão.jpg" },
+      { id: "e1", cat: "Espetinhos", name: "Espetinho de Carne", desc: "Carne bovina selecionada", price: 8, img: "carne.jpg", tag: "🔥 Mais vendido" },
+      { id: "e2", cat: "Espetinhos", name: "Medalhão de Frango", desc: "Medalhão suculento", price: 8, img: "medalhão frango.webp" },
+      { id: "e3", cat: "Espetinhos", name: "Medalhão de Queijo", desc: "Queijo derretido na brasa", price: 8, img: "medalhãoqueijo.jpg" },
+      { id: "e4", cat: "Espetinhos", name: "Espetinho de Frango", desc: "Frango temperado", price: 8, img: "frango.jpg" },
+      { id: "e5", cat: "Espetinhos", name: "Espetinho de Porco", desc: "Carne suína", price: 8, img: "costelinha.jpg" },
+      { id: "e6", cat: "Espetinhos", name: "Espetinho de Linguiça", desc: "Linguiça toscana", price: 8, img: "luiguiça.jpg" },
+      { id: "e7", cat: "Espetinhos", name: "Espetinho de Coração", desc: "Coração de frango", price: 8, img: "coração.png", tag: "⭐ Especial" },
+      { id: "a1", cat: "Acompanhamentos", name: "Feijão Tropeiro", desc: "Feijão tropeiro tradicional", price: 14, img: "feijão.jpg" },
       { id: "a2", cat: "Acompanhamentos", name: "Arroz Branco", desc: "Arroz soltinho", price: 6, img: "arroz.jpg" },
       { id: "b1", cat: "Bebidas", name: "Brahma Latão", desc: "473ml", price: 7, img: "brahma.png" },
       { id: "b2", cat: "Bebidas", name: "Boa Latão", desc: "473ml", price: 7, img: "boa.webp" },
@@ -950,7 +942,7 @@
       { id: "b7", cat: "Bebidas", name: "Guaraná", desc: "Lata 350ml", price: 5, img: "guarana.png" },
       { id: "b8", cat: "Bebidas", name: "Pepsi", desc: "Lata 350ml", price: 5, img: "pepsi.png" },
       { id: "b10", cat: "Bebidas", name: "Água sem Gás", desc: "500ml", price: 3, img: "agua.png" },
-      { id: "b11", cat: "Bebidas", name: "Coca-Cola 1L", desc: "Garrafa 1 litro", price: 9, img: "coca1l.webp" },
+      
       { id: "b12", cat: "Bebidas", name: "Pepsi 1L", desc: "Garrafa 1 litro", price: 8, img: "pepsi1l.png" },
       { id: "b13", cat: "Bebidas", name: "Guaraná 1L", desc: "Garrafa 1 litro", price: 8, img: "guarana1l.png" },
       { id: "b9", cat: "Bebidas", name: "Suco Natural", desc: "Suco da fruta", price: 5, img: "istock-1477660200-tog5w3hqmesl.webp" }
